@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from src.pipeline.prompts import SYSTEM_PROMPT, NMAP_ANALYSIS_PROMPT, NESSUS_ANALYSIS_PROMPT, GENERIC_ANALYSIS_PROMPT
+from src.pipeline.dispatcher import Dispatcher, auto_select_model, TaskComplexity
 
 
 # Console Rich pour un affichage stylé
