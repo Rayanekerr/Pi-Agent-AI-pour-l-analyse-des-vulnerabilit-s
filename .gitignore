@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Modèles (trop volumineux)
+models/*.gguf
+models/*.bin
+
+# Outputs générés (optionnel, décommenter si besoin)
+# outputs/
+
+# Env
+.env
+.env.local
