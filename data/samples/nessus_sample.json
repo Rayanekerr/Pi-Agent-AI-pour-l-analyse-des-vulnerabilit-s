@@ -1,0 +1,175 @@
+{
+  "scan_info": {
+    "scan_name": "PI2_Test_Scan_Metasploitable",
+    "scan_date": "2025-12-15T14:00:00Z",
+    "scanner": "Nessus Professional 10.x",
+    "target": "192.168.1.100",
+    "policy": "Advanced Scan"
+  },
+  "host": {
+    "ip": "192.168.1.100",
+    "hostname": "metasploitable.local",
+    "os": "Linux 2.6 (Ubuntu)",
+    "mac_address": "00:0C:29:XX:XX:XX"
+  },
+  "summary": {
+    "critical": 5,
+    "high": 8,
+    "medium": 12,
+    "low": 6,
+    "info": 24
+  },
+  "vulnerabilities": [
+    {
+      "id": "NESSUS-12345",
+      "name": "vsftpd 2.3.4 Backdoor Command Execution",
+      "severity": "critical",
+      "cvss_score": 10.0,
+      "cve": ["CVE-2011-2523"],
+      "port": 21,
+      "protocol": "tcp",
+      "description": "The version of vsftpd running on the remote host contains a backdoor that allows an attacker to execute arbitrary commands.",
+      "solution": "Upgrade to vsftpd version 2.3.5 or later, or use an alternative FTP server.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2011-2523",
+        "https://attack.mitre.org/techniques/T1190/"
+      ],
+      "mitre_attack": {
+        "tactic": "Initial Access",
+        "technique": "T1190 - Exploit Public-Facing Application"
+      }
+    },
+    {
+      "id": "NESSUS-12346",
+      "name": "UnrealIRCd Backdoor Detection",
+      "severity": "critical",
+      "cvss_score": 10.0,
+      "cve": ["CVE-2010-2075"],
+      "port": 6667,
+      "protocol": "tcp",
+      "description": "The remote IRC server is running a version of UnrealIRCd that contains a backdoor allowing arbitrary code execution.",
+      "solution": "Upgrade to UnrealIRCd 3.2.8.1 or later from a trusted source.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2010-2075"
+      ],
+      "mitre_attack": {
+        "tactic": "Execution",
+        "technique": "T1059 - Command and Scripting Interpreter"
+      }
+    },
+    {
+      "id": "NESSUS-12347",
+      "name": "MySQL Server Weak Authentication",
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "cve": [],
+      "port": 3306,
+      "protocol": "tcp",
+      "description": "The MySQL server allows connections without authentication or with default credentials (root with no password).",
+      "solution": "Set a strong password for the root user and remove anonymous accounts. Implement proper access controls.",
+      "references": [
+        "https://dev.mysql.com/doc/refman/8.0/en/default-privileges.html"
+      ],
+      "mitre_attack": {
+        "tactic": "Credential Access",
+        "technique": "T1110 - Brute Force"
+      }
+    },
+    {
+      "id": "NESSUS-12348",
+      "name": "Apache HTTP Server Version Disclosure",
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "cve": [],
+      "port": 80,
+      "protocol": "tcp",
+      "description": "The Apache HTTP Server discloses its version number in HTTP headers, which can help attackers identify known vulnerabilities.",
+      "solution": "Configure ServerTokens to 'Prod' and ServerSignature to 'Off' in Apache configuration.",
+      "references": [
+        "https://httpd.apache.org/docs/current/mod/core.html#servertokens"
+      ],
+      "mitre_attack": {
+        "tactic": "Reconnaissance",
+        "technique": "T1592 - Gather Victim Host Information"
+      }
+    },
+    {
+      "id": "NESSUS-12349",
+      "name": "SSH Protocol Version 1 Enabled",
+      "severity": "high",
+      "cvss_score": 7.5,
+      "cve": [],
+      "port": 22,
+      "protocol": "tcp",
+      "description": "The SSH server supports protocol version 1, which has known cryptographic weaknesses.",
+      "solution": "Disable SSH protocol version 1 and use only version 2.",
+      "references": [
+        "https://www.openssh.com/security.html"
+      ],
+      "mitre_attack": {
+        "tactic": "Credential Access",
+        "technique": "T1557 - Adversary-in-the-Middle"
+      }
+    },
+    {
+      "id": "NESSUS-12350",
+      "name": "Telnet Service Running (Cleartext Protocol)",
+      "severity": "high",
+      "cvss_score": 7.4,
+      "cve": [],
+      "port": 23,
+      "protocol": "tcp",
+      "description": "The remote host is running a Telnet server which transmits data in cleartext, including credentials.",
+      "solution": "Disable Telnet and use SSH for remote administration.",
+      "references": [
+        "https://attack.mitre.org/techniques/T1021/004/"
+      ],
+      "mitre_attack": {
+        "tactic": "Lateral Movement",
+        "technique": "T1021 - Remote Services"
+      }
+    },
+    {
+      "id": "NESSUS-12351",
+      "name": "Samba Multiple Vulnerabilities",
+      "severity": "high",
+      "cvss_score": 8.1,
+      "cve": ["CVE-2017-7494"],
+      "port": 445,
+      "protocol": "tcp",
+      "description": "The version of Samba running on the remote host is affected by multiple vulnerabilities including potential remote code execution.",
+      "solution": "Upgrade Samba to the latest version and apply security patches.",
+      "references": [
+        "https://www.samba.org/samba/security/"
+      ],
+      "mitre_attack": {
+        "tactic": "Lateral Movement",
+        "technique": "T1021.002 - SMB/Windows Admin Shares"
+      }
+    },
+    {
+      "id": "NESSUS-12352",
+      "name": "VNC Server Weak Authentication",
+      "severity": "medium",
+      "cvss_score": 6.5,
+      "cve": [],
+      "port": 5900,
+      "protocol": "tcp",
+      "description": "The VNC server is configured with weak or default authentication settings.",
+      "solution": "Configure strong VNC passwords and consider using VNC over SSH tunnel.",
+      "references": [
+        "https://attack.mitre.org/techniques/T1021/005/"
+      ],
+      "mitre_attack": {
+        "tactic": "Lateral Movement",
+        "technique": "T1021.005 - VNC"
+      }
+    }
+  ],
+  "compliance": {
+    "pci_dss": {
+      "compliant": false,
+      "failed_requirements": ["6.2", "2.1", "8.2"]
+    }
+  }
+}

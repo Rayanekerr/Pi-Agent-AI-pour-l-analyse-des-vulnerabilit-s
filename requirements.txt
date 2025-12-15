@@ -1,0 +1,22 @@
+# PI² - Agent IA Cyber - Dépendances Python
+# ==========================================
+
+# Client Ollama pour Python
+ollama>=0.3.0
+
+# Parsing des scans
+python-nmap>=0.7.1
+defusedxml>=0.7.1
+
+# Manipulation de données
+pydantic>=2.5.0
+
+# CLI et affichage
+rich>=13.7.0
+typer>=0.9.0
+
+# Utilitaires
+python-dotenv>=1.0.0
+
+# Tests (optionnel)
+pytest>=7.4.0

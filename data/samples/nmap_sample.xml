@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Exemple de scan Nmap pour tests PI² -->
+<!-- Machine cible : Metasploitable 2 (simulée) -->
+<nmaprun scanner="nmap" args="nmap -sV -sC -O 192.168.1.100" start="1702656000" startstr="Mon Dec 15 14:00:00 2025" version="7.94" xmloutputversion="1.05">
+  <scaninfo type="syn" protocol="tcp" numservices="1000" services="1-1000"/>
+  
+  <host starttime="1702656001" endtime="1702656120">
+    <status state="up" reason="echo-reply" reason_ttl="64"/>
+    <address addr="192.168.1.100" addrtype="ipv4"/>
+    <address addr="00:0C:29:XX:XX:XX" addrtype="mac" vendor="VMware"/>
+    
+    <hostnames>
+      <hostname name="metasploitable.local" type="PTR"/>
+    </hostnames>
+    
+    <ports>
+      <!-- SSH - Version vulnérable -->
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="ssh" product="OpenSSH" version="4.7p1 Debian 8ubuntu1" extrainfo="protocol 2.0" ostype="Linux" method="probed" conf="10"/>
+        <script id="ssh-hostkey" output="1024 SHA256:xxx (DSA)&#xa;2048 SHA256:yyy (RSA)"/>
+      </port>
+      
+      <!-- FTP - Backdoor vsftpd 2.3.4 -->
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" method="probed" conf="10"/>
+        <script id="ftp-anon" output="Anonymous FTP login allowed"/>
+      </port>
+      
+      <!-- Telnet - Non sécurisé -->
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="telnet" product="Linux telnetd" method="probed" conf="10"/>
+      </port>
+      
+      <!-- HTTP - Apache vulnérable -->
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="http" product="Apache httpd" version="2.2.8" extrainfo="(Ubuntu) DAV/2" method="probed" conf="10"/>
+        <script id="http-title" output="Metasploitable2 - Linux"/>
+        <script id="http-server-header" output="Apache/2.2.8 (Ubuntu) DAV/2"/>
+      </port>
+      
+      <!-- MySQL - Accès root sans mot de passe -->
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="mysql" product="MySQL" version="5.0.51a-3ubuntu5" method="probed" conf="10"/>
+        <script id="mysql-info" output="Protocol: 10&#xa;Version: 5.0.51a-3ubuntu5&#xa;Status: Autocommit"/>
+      </port>
+      
+      <!-- Samba - Vulnérabilité potentielle -->
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="microsoft-ds" product="Samba smbd" version="3.X - 4.X" method="probed" conf="10"/>
+      </port>
+      
+      <!-- PostgreSQL -->
+      <port protocol="tcp" portid="5432">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="postgresql" product="PostgreSQL DB" version="8.3.0 - 8.3.7" method="probed" conf="10"/>
+      </port>
+      
+      <!-- VNC - Accès graphique -->
+      <port protocol="tcp" portid="5900">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="vnc" product="VNC" version="protocol 3.3" method="probed" conf="10"/>
+        <script id="vnc-info" output="Protocol version: 3.3&#xa;Security types: VNC Authentication"/>
+      </port>
+      
+      <!-- IRC - UnrealIRCd Backdoor -->
+      <port protocol="tcp" portid="6667">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="irc" product="UnrealIRCd" method="probed" conf="10"/>
+      </port>
+      
+      <!-- Tomcat - Interface d'admin -->
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="http" product="Apache Tomcat/Coyote JSP engine" version="1.1" method="probed" conf="10"/>
+      </port>
+    </ports>
+    
+    <os>
+      <osmatch name="Linux 2.6.9 - 2.6.33" accuracy="95" line="1234">
+        <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="95"/>
+      </osmatch>
+    </os>
+    
+    <uptime seconds="86400" lastboot="Sun Dec 14 14:00:00 2025"/>
+    <distance value="1"/>
+    
+    <times srtt="1234" rttvar="567" to="100000"/>
+  </host>
+  
+  <runstats>
+    <finished time="1702656120" timestr="Mon Dec 15 14:02:00 2025" elapsed="120.00" summary="Nmap done at Mon Dec 15 14:02:00 2025; 1 IP address (1 host up) scanned in 120.00 seconds" exit="success"/>
+    <hosts up="1" down="0" total="1"/>
+  </runstats>
+</nmaprun>
