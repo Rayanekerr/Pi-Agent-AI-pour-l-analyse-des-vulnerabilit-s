@@ -117,4 +117,4 @@ par un analyste cybersécurité qualifié.
 
 ## 📄 Licence
 
-Projet académique - ESILV Paris A5 2024-2025
+Projet académique - ESILV Paris A5 2025-2026
